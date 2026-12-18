@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/strapi-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/strapi-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/strapi-steps) · [GitHub](https://github.com/webship/strapi-steps) · [Issues](https://github.com/webship/strapi-steps/issues) · [Releases](https://github.com/webship/strapi-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/strapi-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing the admin panel of a Strapi app, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -295,8 +299,12 @@ public REST and GraphQL APIs (webship-js's own API steps cover them).
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/strapi-steps
+npm install --save-dev webship-js @webship-js/strapi-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-strapi`](https://webship.co/docs/webship-workspace/1.0.x/plugins/strapi) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-strapi#install).
 
 ## How the steps find things and wait
 
@@ -336,6 +344,18 @@ npm install --save-dev @webship-js/strapi-steps
 - **Failures say what was found.** `The list counts 24 entries, not 25.`,
   `The relation "category" does not list "Guides". It lists "News".`, with a hint
   on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Strapi (the build makes them with its own tools).
+
+| User | Role in Strapi | What they can do |
+| --- | --- | --- |
+| `administrator` | Super Admin | Everything |
+| `editor` | Editor | Every entry, publishing included |
+| `author` | Author | Own entries, no publishing |
+
+Roles as Strapi documents them: https://docs.strapi.io/cms/features/rbac
 
 ## Accounts
 
